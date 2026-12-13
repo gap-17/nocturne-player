@@ -1,0 +1,16 @@
+# 测试产物与工具
+test/
+*.png
+*.wav
+*.mp3
+*.log
+.d.js
+.m.js
+.q*
+.r*
+.p*
+.diag*
+.edge-profile-*
+.t.cjs
+*.bak
+node_modules/
