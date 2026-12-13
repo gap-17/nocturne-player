@@ -206,10 +206,12 @@ html, body {
   align-items: flex-end;
   gap: 3px;
   height: 20px;
+  opacity: .55;
+  transition: opacity .5s ease;
   margin-left: auto;
   margin-right: clamp(8px, 1.4vw, 18px);
-  opacity: .95;
 }
+body.playing .eq { opacity: 1; }
 .eq i {
   display: block;
   width: 3px;
@@ -496,7 +498,11 @@ body.playing .status-led {
   white-space: pre;
   display: block;
   text-align: center;
-  color: rgba(140,155,182,.26);
+  padding: clamp(28px, 6vh, 56px) 16px;
+  border: 1px dashed rgba(140,165,205,.16);
+  border-radius: 14px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(90,120,200,.06), transparent 72%);
+  color: rgba(158,175,205,.42);
   font-size: clamp(11px, 1.3vh, 14px);
   letter-spacing: .18em;
   line-height: 2.2;
@@ -687,7 +693,8 @@ body.playing .status-led {
 /* ---------- 首次进入的引导 ---------- */
 #hint {
   position: fixed;
-  left: 50%; bottom: clamp(18px, 4vh, 46px);
+  /* 居中在主区（唱机上方留白处），避免压到底部机身面板 */
+  left: 50%; top: clamp(20px, 5vh, 56px);
   transform: translateX(-50%);
   z-index: 20;
   font-size: clamp(10.5px, 1.3vh, 12.5px);
@@ -699,8 +706,8 @@ body.playing .status-led {
   animation: hint-float 3.4s ease-in-out infinite;
 }
 @keyframes hint-float {
-  0%,100% { transform: translate(-50%, 0); opacity: .42; }
-  50%     { transform: translate(-50%, -7px); opacity: .78; }
+  0%,100% { transform: translate(-50%, 0); opacity: .5; }
+  50%     { transform: translate(-50%, 6px); opacity: .85; }
 }
 body.playing #hint, body.has-track #hint { opacity: 0; display: none; }
 
